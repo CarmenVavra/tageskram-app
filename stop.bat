@@ -1,8 +1,8 @@
 @echo off
-REM Beendet Laravel-Server (Port 8000) und Vite-Dev-Server (Port 5173)
+REM Beendet Laravel-Server (Port 8555) und Vite-Dev-Server (Port 5173)
 cd /d "%~dp0"
 
-for %%P in (8000 5173) do (
+for %%P in (8555 5173) do (
     for /f "tokens=5" %%A in ('netstat -ano ^| findstr /R /C:":%%P .*LISTENING"') do (
         taskkill /F /T /PID %%A >nul 2>&1
     )
