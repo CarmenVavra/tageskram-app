@@ -34,4 +34,10 @@ return [
      | Geschäfte, deren Einkäufe standardmäßig als „Drogerie“ verbucht werden.
      */
     'drugstore_names' => ['dm', 'bipa'],
+
+    /*
+     | Öffentliche Registrierung neuer Konten. Jedes Konto sieht nur seine eigenen Daten.
+     | Mit REGISTRATION_ENABLED=false lässt sie sich schließen (Konten dann per `php artisan tageskram:user`).
+     */
+    'registration' => (bool) env('REGISTRATION_ENABLED', true),
 ];

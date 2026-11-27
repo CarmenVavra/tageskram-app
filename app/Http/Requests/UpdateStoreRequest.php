@@ -18,7 +18,7 @@ class UpdateStoreRequest extends StoreStoreRequest
         $store = $this->route('store');
 
         return [
-            'name' => ['required', 'string', 'max:60', Rule::unique('stores', 'name')->ignore($store->id)],
+            'name' => ['required', 'string', 'max:60', Rule::unique('stores', 'name')->where('user_id', $this->user()?->id)->ignore($store->id)],
             'color' => ['nullable', Rule::in(array_map('strval', config('tageskram.store_hues')))],
         ];
     }

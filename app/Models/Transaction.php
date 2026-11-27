@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\TransactionType;
+use App\Models\Concerns\BelongsToUser;
 use App\Support\Money;
 use Carbon\CarbonInterface;
 use Database\Factories\TransactionFactory;
@@ -16,6 +17,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
+ * @property int|null $user_id
  * @property TransactionType $type
  * @property string $title
  * @property int $amount_cents
@@ -28,6 +30,8 @@ use Illuminate\Support\Carbon;
  */
 class Transaction extends Model
 {
+    use BelongsToUser;
+
     /** @use HasFactory<TransactionFactory> */
     use HasFactory;
 

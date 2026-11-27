@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToUser;
 use App\Support\GermanDate;
 use Carbon\CarbonInterface;
 use Database\Factories\TodoFactory;
@@ -16,6 +17,7 @@ use Illuminate\Support\Collection;
 
 /**
  * @property int $id
+ * @property int|null $user_id
  * @property string $title
  * @property Carbon|null $starts_at
  * @property bool $start_has_time
@@ -27,6 +29,8 @@ use Illuminate\Support\Collection;
  */
 class Todo extends Model
 {
+    use BelongsToUser;
+
     /** @use HasFactory<TodoFactory> */
     use HasFactory;
 

@@ -1,6 +1,9 @@
-@extends('layouts.app')
+{{-- Öffentlich: Gäste sehen das schlanke Layout ohne App-Navigation --}}
+@extends(auth()->check() ? 'layouts.app' : 'layouts.guest')
 
 @section('title', 'Impressum')
+
+@section('width', 'max-w-[760px]')
 
 @section('content')
     <x-page-header title="Impressum" subtitle="Offenlegung gemäß § 5 ECG und § 25 MedienG" />

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToUser;
 use App\Support\Money;
 use Database\Factories\ShoppingItemFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -15,6 +16,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
+ * @property int|null $user_id
  * @property string $title
  * @property int|null $store_id
  * @property string|null $quantity
@@ -25,6 +27,8 @@ use Illuminate\Support\Carbon;
  */
 class ShoppingItem extends Model
 {
+    use BelongsToUser;
+
     /** @use HasFactory<ShoppingItemFactory> */
     use HasFactory;
 

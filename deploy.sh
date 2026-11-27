@@ -233,12 +233,12 @@ probe_ssh() {
     fi
 }
 
-# Vorlage .env.production.example, ergaenzt um LEGAL_* aus der lokalen .env.
+# Vorlage .env.production.example, ergaenzt um MAIL_* und LEGAL_* aus der lokalen .env.
 build_env_production() {
     local line key value
     while IFS= read -r line || [[ -n $line ]]; do
         key="${line%%=*}"
-        if [[ $line == *=* && $key =~ ^LEGAL_[A-Z_]+$ && -f .env ]]; then
+        if [[ $line == *=* && $key =~ ^(MAIL_(HOST|PORT|USERNAME|PASSWORD|FROM_ADDRESS)|LEGAL_[A-Z_]+)$ && -f .env ]]; then
             value="$(grep -E "^${key}=" .env | head -n 1 | cut -d= -f2- || true)"
             if [[ -n $value && $value != '""' && $value != *'['* ]]; then
                 printf '%s=%s\n' "$key" "$value"
@@ -264,9 +264,11 @@ if [[ $MODE == setup ]]; then
     cat <<HINT
 
 Server ist vorbereitet. Naechste Schritte (Details: DEPLOYMENT.md):
-  1. ~/$BASE/shared/.env pruefen (LEGAL_* wurden aus der lokalen .env uebernommen)
+  1. ~/$BASE/shared/.env pruefen (MAIL_* und LEGAL_* wurden aus der lokalen .env uebernommen)
   2. In Plesk fuer $DEPLOY_SITE: PHP 8.3, open_basedir, Dokumentstamm $DEPLOY_SITE/$DEPLOY_LINK/public, SSL
   3. Danach: ./deploy.sh
+  4. Login-Konto anlegen: ssh -p $DEPLOY_PORT $REMOTE, dann
+     cd ~/$LINK && ${DEPLOY_PHP:-php} artisan tageskram:user
 HINT
     exit 0
 fi

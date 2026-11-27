@@ -44,7 +44,7 @@ class StoreTransactionRequest extends FormRequest
             }],
             'booked_at' => ['required', 'date_format:Y-m-d'],
             'category' => ['nullable', 'string', Rule::in($categories)],
-            'store_id' => ['nullable', 'integer', 'exists:stores,id'],
+            'store_id' => ['nullable', 'integer', Rule::exists('stores', 'id')->where('user_id', $this->user()?->id)],
         ];
     }
 

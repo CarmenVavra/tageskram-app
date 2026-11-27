@@ -42,6 +42,7 @@
             <x-app-icon name="sun" class="size-5" x-show="dark" x-cloak />
             <span x-text="dark ? 'Hellmodus' : 'Dunkelmodus'">Dunkelmodus</span>
         </button>
+        <x-nav-link :href="route('account.edit')" icon="user" :active="str_starts_with($route, 'account.')">Konto</x-nav-link>
         <div class="mt-auto flex gap-3 px-3 text-[13px] text-ink2">
             <a href="{{ route('legal.imprint') }}" class="hover:text-ink hover:underline">Impressum</a>
             <a href="{{ route('legal.privacy') }}" class="hover:text-ink hover:underline">Datenschutz</a>
@@ -61,6 +62,9 @@
                         <x-app-icon name="moon" class="size-[22px]" x-show="!dark" />
                         <x-app-icon name="sun" class="size-[22px]" x-show="dark" x-cloak />
                     </button>
+                    <a href="{{ route('account.edit') }}" class="tk-icon-btn size-11" aria-label="Konto" @if (str_starts_with($route, 'account.')) aria-current="page" @endif>
+                        <x-app-icon name="user" class="size-[22px]" />
+                    </a>
                 </div>
             </header>
         @endunless

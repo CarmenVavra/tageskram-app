@@ -31,14 +31,14 @@ class BookShoppingItemsRequest extends FormRequest
     {
         return [
             'item_ids' => ['required', 'array', 'min:1'],
-            'item_ids.*' => ['integer', 'distinct', 'exists:shopping_items,id'],
+            'item_ids.*' => ['integer', 'distinct', Rule::exists('shopping_items', 'id')->where('user_id', $this->user()?->id)],
             'amount' => ['required', function (string $attribute, mixed $value, Closure $fail): void {
                 if (Money::parse($value) === null) {
                     $fail('Bitte den Kassenbetrag eingeben.');
                 }
             }],
             'title' => ['nullable', 'string', 'max:255'],
-            'store_id' => ['nullable', 'integer', 'exists:stores,id'],
+            'store_id' => ['nullable', 'integer', Rule::exists('stores', 'id')->where('user_id', $this->user()?->id)],
             'category' => ['nullable', 'string', Rule::in(config('tageskram.categories.expense'))],
             'booked_at' => ['required', 'date_format:Y-m-d'],
         ];

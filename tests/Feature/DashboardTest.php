@@ -8,6 +8,7 @@ use App\Models\ShoppingItem;
 use App\Models\Store;
 use App\Models\Todo;
 use App\Models\Transaction;
+use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -83,6 +84,7 @@ class DashboardTest extends TestCase
     public function test_all_pages_render_with_seed_data(): void
     {
         $this->seed(DatabaseSeeder::class);
+        $this->actingAs(User::firstWhere('email', 'demo@tageskram.test'));
 
         foreach (['dashboard', 'todos.index', 'shopping.index', 'stores.index', 'finances.index'] as $route) {
             $this->get(route($route))->assertOk();

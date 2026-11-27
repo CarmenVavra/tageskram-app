@@ -7,6 +7,7 @@ namespace App\Http\Requests;
 use App\Support\Money;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreShoppingItemRequest extends FormRequest
 {
@@ -31,7 +32,7 @@ class StoreShoppingItemRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'store_id' => ['nullable', 'integer', 'exists:stores,id'],
+            'store_id' => ['nullable', 'integer', Rule::exists('stores', 'id')->where('user_id', $this->user()?->id)],
             'quantity' => ['nullable', 'string', 'max:50'],
             'price' => ['nullable', 'string', 'max:20', function (string $attribute, mixed $value, Closure $fail): void {
                 if (is_string($value) && trim($value) !== '' && Money::parse($value) === null) {

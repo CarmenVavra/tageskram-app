@@ -9,20 +9,42 @@ use App\Models\ShoppingItem;
 use App\Models\Store;
 use App\Models\Todo;
 use App\Models\Transaction;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Demo-Daten nur lokal – in Produktion registriert man sich bzw. nutzt `php artisan tageskram:user`.
+        if (app()->isProduction()) {
+            return;
+        }
+
+        $previous = Auth::user();
+
         DB::transaction(function (): void {
+            // Alle Demo-Datensätze gehören dem Demo-Konto (BelongsToUser übernimmt das angemeldete Konto).
+            Auth::setUser($this->seedDemoUser());
+
             $stores = $this->seedStores();
             $this->seedTodos();
             $this->seedShoppingItems($stores);
             $this->seedTransactions($stores);
         });
+
+        $previous !== null ? Auth::setUser($previous) : Auth::forgetUser();
+    }
+
+    /**
+     * Lokales Demo-Konto. Anmeldung: demo@tageskram.test / tageskram
+     */
+    private function seedDemoUser(): User
+    {
+        return User::firstOrCreate(['email' => 'demo@tageskram.test'], ['name' => 'Demo', 'password' => 'tageskram']);
     }
 
     /**
