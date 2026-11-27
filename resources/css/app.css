@@ -1,0 +1,204 @@
+/* Schriften lokal gehostet (DSGVO) – werden von Vite nach public/build gebündelt */
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* Design-Tokens (Hell / Dunkel)                                       */
+/* ------------------------------------------------------------------ */
+:root {
+    --bg: #F7F3F5; --surf: #FFFFFF; --surf2: #FBF7F9; --surf3: #F3ECF0; --fill: #F1EAEE;
+    --line: #E8DFE4; --bord: #CDC3CB; --inpb: #958A97; --grab: #D8CFD6; --outer: #EAE4E8;
+    --ink: #2D4159; --ink2: #5B6678; --ink3: #6A7486; --ink4: #3F4D63; --cbord: #8A94A6; --dotn: #B8B2BA;
+    --pri: #78244C; --priTxt: #78244C; --priD: #59253A; --priT: #F4E4EC; --priH: #681F42;
+    --hero: #78244C; --heroC: #8A2D5A; --malve: #895061;
+    --blue: #0677A1; --blueT: #DCEEF6; --blueD: #045A79; --blueB: #BCDCEA;
+    --neg: #B5442F; --negT: #FBE8E2; --negD: #9A3422;
+    --amberT: #FBF0D4; --amberD: #7A4F00; --toast: #2D4159; --segA: #FFFFFF;
+    --overlay: rgba(45, 30, 52, .5);
+    color-scheme: light;
+}
+
+.dark {
+    --bg: #150F19; --surf: #1F1726; --surf2: #281E30; --surf3: #30263A; --fill: #2C2235;
+    --line: #392D43; --bord: #55465F; --inpb: #8B7D95; --grab: #4B3F55; --outer: #0E0A11;
+    --ink: #F1EBF3; --ink2: #C0B6C9; --ink3: #A89DB3; --ink4: #D6CDDE; --cbord: #8F8399; --dotn: #6D6177;
+    --pri: #A93B6F; --priTxt: #F0A6C8; --priD: #F6C6DD; --priT: #3E1D31; --priH: #BE4A82;
+    --hero: #5F1C3B; --heroC: #74294F; --malve: #BE7F94;
+    --blue: #1479A6; --blueT: #12313F; --blueD: #8CD3EE; --blueB: #21495A;
+    --neg: #C9503A; --negT: #3F211C; --negD: #F5A99A;
+    --amberT: #3A2D12; --amberD: #F1C76E; --toast: #4A3C55; --segA: #4A3C57;
+    --overlay: rgba(6, 3, 9, .66);
+    color-scheme: dark;
+}
+
+@theme inline {
+    --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', ui-sans-serif, sans-serif;
+
+    --breakpoint-desk: 1080px;
+    --breakpoint-wide: 1240px;
+
+    --color-bg: var(--bg);
+    --color-surf: var(--surf);
+    --color-surf2: var(--surf2);
+    --color-surf3: var(--surf3);
+    --color-fill: var(--fill);
+    --color-line: var(--line);
+    --color-bord: var(--bord);
+    --color-inpb: var(--inpb);
+    --color-grab: var(--grab);
+    --color-ink: var(--ink);
+    --color-ink2: var(--ink2);
+    --color-ink3: var(--ink3);
+    --color-ink4: var(--ink4);
+    --color-cbord: var(--cbord);
+    --color-dotn: var(--dotn);
+    --color-pri: var(--pri);
+    --color-pri-txt: var(--priTxt);
+    --color-pri-d: var(--priD);
+    --color-pri-t: var(--priT);
+    --color-pri-h: var(--priH);
+    --color-hero: var(--hero);
+    --color-hero-c: var(--heroC);
+    --color-malve: var(--malve);
+    --color-blue: var(--blue);
+    --color-blue-t: var(--blueT);
+    --color-blue-d: var(--blueD);
+    --color-blue-b: var(--blueB);
+    --color-neg: var(--neg);
+    --color-neg-t: var(--negT);
+    --color-neg-d: var(--negD);
+    --color-amber-t: var(--amberT);
+    --color-amber-d: var(--amberD);
+    --color-toast: var(--toast);
+    --color-seg-a: var(--segA);
+    --color-overlay: var(--overlay);
+    --color-hero-ink: #EBD3DE;
+    --color-hero-in: #8FD3EE;
+    --color-hero-out: #F2A999;
+
+    --shadow-dialog: 0 24px 70px rgba(45, 30, 52, .35);
+    --shadow-toast: 0 10px 30px rgba(45, 30, 52, .35);
+    --shadow-fab: 0 8px 22px rgba(120, 36, 76, .4);
+    --shadow-seg: 0 1px 2px rgba(45, 30, 52, .15);
+}
+
+@layer base {
+    html, body {
+        background: var(--bg);
+        color: var(--ink);
+    }
+
+    body {
+        @apply font-sans antialiased;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    input[type='date']::-webkit-calendar-picker-indicator,
+    input[type='time']::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+    }
+
+    .dark input[type='date']::-webkit-calendar-picker-indicator,
+    .dark input[type='time']::-webkit-calendar-picker-indicator {
+        filter: invert(.85);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Farbige Badges (Geschäfte / Kategorien) über OKLCH mit Hue --h      */
+/* ------------------------------------------------------------------ */
+@layer components {
+    .hue-badge {
+        background: oklch(0.94 0.045 var(--h, 200));
+        color: oklch(0.36 0.09 var(--h, 200));
+    }
+
+    .hue-dot {
+        background: oklch(0.68 0.13 var(--h, 200));
+    }
+
+    .dark .hue-badge {
+        background: oklch(0.32 0.06 var(--h, 200));
+        color: oklch(0.88 0.08 var(--h, 200));
+    }
+
+    .dark .hue-dot {
+        background: oklch(0.72 0.14 var(--h, 200));
+    }
+
+    /* Wiederkehrende Formular-Bausteine */
+    .tk-field {
+        @apply h-12 w-full rounded-xl border-[1.5px] border-inpb bg-surf px-3.5 text-base text-ink outline-none placeholder:text-ink3 focus:border-pri-txt focus:ring-3 focus:ring-pri-t;
+    }
+
+    .tk-field-error {
+        @apply border-neg;
+    }
+
+    .tk-label {
+        @apply mb-1.5 block text-sm font-semibold text-ink;
+    }
+
+    .tk-chip {
+        @apply inline-flex h-11 flex-none cursor-pointer items-center gap-2 whitespace-nowrap rounded-[22px] border-[1.5px] border-bord bg-surf px-4 text-[15px] font-semibold text-ink desk:h-10;
+    }
+
+    .tk-chip-active {
+        @apply border-pri-txt bg-pri-t text-pri-d;
+    }
+
+    .tk-btn {
+        @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl px-[22px] text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-pri-t;
+    }
+
+    .tk-btn-primary {
+        @apply bg-pri text-white hover:bg-pri-h;
+    }
+
+    .tk-btn-secondary {
+        @apply border-[1.5px] border-bord bg-surf text-ink hover:bg-bg;
+    }
+
+    .tk-btn-danger {
+        @apply bg-neg text-white hover:brightness-95;
+    }
+
+    .tk-icon-btn {
+        @apply inline-flex size-10 flex-none cursor-pointer items-center justify-center rounded-[10px] text-ink2 hover:bg-fill hover:text-ink outline-none focus-visible:ring-3 focus-visible:ring-pri-t;
+    }
+
+    .tk-icon-btn-danger {
+        @apply hover:bg-neg-t hover:text-neg-d;
+    }
+
+    .tk-card {
+        @apply rounded-[20px] border border-line bg-surf;
+    }
+
+    .tk-list {
+        @apply flex flex-col gap-px overflow-hidden rounded-[18px] border border-line bg-line;
+    }
+
+    .tk-seg {
+        @apply flex gap-1 rounded-[13px] bg-fill p-1;
+    }
+
+    .tk-seg-btn {
+        @apply flex h-11 flex-auto cursor-pointer items-center justify-center rounded-[10px] px-4 text-sm font-semibold text-ink2 desk:h-9;
+    }
+
+    .tk-seg-btn-active {
+        @apply bg-seg-a text-ink shadow-seg;
+    }
+}

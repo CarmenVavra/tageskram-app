@@ -1,0 +1,144 @@
+import Alpine from 'alpinejs';
+
+const DESKTOP = 1080;
+
+const ymd = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+
+/** Leere Formulare je Modal-Typ */
+const blankForms = {
+    todo: () => ({ id: null, title: '', start_date: '', start_time: '', due_date: '', due_time: '', completed: '0' }),
+    item: () => ({ id: null, title: '', store_id: '', quantity: '', price: '', completed: '0' }),
+    tx: () => ({ id: null, type: 'expense', title: '', amount: '', booked_at: ymd(new Date()), category: 'Lebensmittel', store_id: '' }),
+    store: () => ({ id: null, name: '', color: '245' }),
+    book: () => ({ item_ids: [], amount: '', title: 'Einkauf', store_id: '', category: 'Lebensmittel', booked_at: ymd(new Date()) }),
+    stores: () => ({}),
+    confirm: () => ({}),
+};
+
+/**
+ * Wurzel-Komponente der App: Modals, Bestätigungen, Toast und Hell/Dunkel.
+ * Der Zustand bleibt lokal in dieser x-data-Komponente (kein globaler Store).
+ */
+Alpine.data('tageskram', (config = {}) => ({
+    modal: null,
+    back: null,
+    form: {},
+    confirm: { title: '', body: '', action: '' },
+    toast: null,
+    toastTimer: null,
+    dark: document.documentElement.classList.contains('dark'),
+    fallbackStore: config.fallbackStore ?? '',
+
+    init() {
+        if (config.toast) {
+            this.showToast(config.toast);
+        }
+
+        // Nach Validierungsfehler das betroffene Modal mit den alten Eingaben wieder öffnen
+        if (config.reopen && config.reopen.modal && blankForms[config.reopen.modal]) {
+            const { modal, back, ...data } = config.reopen;
+            this.open(modal, data, back || null, false);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.modal) {
+                this.close();
+            }
+        });
+    },
+
+    get isDesktop() {
+        return window.innerWidth >= DESKTOP;
+    },
+
+    open(type, data = {}, back = null, focus = true) {
+        const base = blankForms[type] ? blankForms[type]() : {};
+
+        if (type === 'item' && !data.id && !('store_id' in data)) {
+            base.store_id = this.fallbackStore;
+        }
+
+        if (type === 'tx' && data.type === 'income' && !data.category) {
+            base.category = 'Gehalt';
+        }
+
+        this.form = { ...base, ...data };
+        this.back = back;
+        this.modal = type;
+        document.body.classList.add('overflow-hidden');
+
+        if (focus && this.isDesktop) {
+            this.$nextTick(() => {
+                const el = document.querySelector(`[data-modal="${type}"] [data-autofocus]`);
+                if (el) el.focus();
+            });
+        }
+    },
+
+    close() {
+        if (this.back === 'stores' && this.modal !== 'stores') {
+            this.back = null;
+            this.modal = 'stores';
+            return;
+        }
+
+        this.modal = null;
+        this.back = null;
+        document.body.classList.remove('overflow-hidden');
+    },
+
+    askDelete(action, title, body, back = null) {
+        this.confirm = { title, body, action };
+        this.back = back;
+        this.modal = 'confirm';
+        document.body.classList.add('overflow-hidden');
+    },
+
+    setTxType(type) {
+        this.form.type = type;
+        const list = type === 'income' ? config.categories?.income : config.categories?.expense;
+        if (list && !list.includes(this.form.category)) {
+            this.form.category = list[0];
+        }
+        if (type === 'income') {
+            this.form.store_id = '';
+        }
+    },
+
+    setDue(offset) {
+        if (offset === null) {
+            this.form.due_date = '';
+            this.form.due_time = '';
+            return;
+        }
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        this.form.due_date = ymd(d);
+    },
+
+    dueIs(offset) {
+        if (offset === null) return !this.form.due_date;
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        return this.form.due_date === ymd(d);
+    },
+
+    showToast(t) {
+        clearTimeout(this.toastTimer);
+        this.toast = t;
+        this.toastTimer = setTimeout(() => (this.toast = null), 4500);
+    },
+
+    toggleDark() {
+        this.dark = !this.dark;
+        document.documentElement.classList.toggle('dark', this.dark);
+        try {
+            localStorage.setItem('tk-theme', this.dark ? 'dark' : 'light');
+        } catch (e) {
+            /* Speicher nicht verfügbar – Modus gilt nur für diese Sitzung */
+        }
+    },
+}));
+
+window.Alpine = Alpine;
+Alpine.start();
