@@ -1,6 +1,16 @@
 # Verzeichnis-Listing grundsätzlich unterbinden
 Options -Indexes
 
+# Installierbare App (PWA): richtige MIME-Typen, Service Worker nie lange cachen
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes

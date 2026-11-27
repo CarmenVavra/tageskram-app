@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#78244C">
+    <title>Offline · Tageskram</title>
+    <style>
+        :root { --bg: #F7F3F5; --surf: #FFFFFF; --ink: #2D4159; --ink2: #5B6678; --pri: #78244C; --line: #E8DFE4; }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #150F19; --surf: #1F1726; --ink: #F1EBF3; --ink2: #C0B6C9; --pri: #A93B6F; --line: #392D43; }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+               background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        main { width: 100%; max-width: 420px; background: var(--surf); border: 1px solid var(--line); border-radius: 20px; padding: 32px 24px; text-align: center; }
+        img { width: 64px; height: 64px; border-radius: 16px; }
+        h1 { margin: 16px 0 8px; font-size: 24px; }
+        p { margin: 0 0 24px; color: var(--ink2); }
+        button { font: inherit; font-weight: 600; min-height: 44px; padding: 10px 22px; border: 0; border-radius: 12px; background: var(--pri); color: #fff; cursor: pointer; }
+        button:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+    </style>
+</head>
+<body>
+<main>
+    <img src="/app-icons/icon-192.png" alt="">
+    <h1>Keine Verbindung</h1>
+    <p>Tageskram braucht eine Internetverbindung. Sobald du wieder online bist, geht es weiter.</p>
+    <button type="button" onclick="location.reload()">Erneut versuchen</button>
+</main>
+</body>
+</html>

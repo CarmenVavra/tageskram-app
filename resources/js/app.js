@@ -163,5 +163,54 @@ Alpine.data('tageskram', (config = {}) => ({
     },
 }));
 
+/**
+ * „App installieren“ (Konto-Seite): Android/Chrome/Edge bieten einen echten
+ * Installations-Dialog an, iPhone/iPad nur über „Teilen → Zum Home-Bildschirm“.
+ */
+let deferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    window.dispatchEvent(new CustomEvent('tk-installable'));
+});
+
+Alpine.data('pwaInstall', () => ({
+    installed: false,
+    canPrompt: false,
+    ios: false,
+
+    init() {
+        const nav = window.navigator;
+        this.installed = window.matchMedia('(display-mode: standalone)').matches || nav.standalone === true;
+        this.ios = /iphone|ipad|ipod/i.test(nav.userAgent) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
+        this.canPrompt = deferredInstallPrompt !== null;
+        window.addEventListener('tk-installable', () => (this.canPrompt = true));
+        window.addEventListener('appinstalled', () => {
+            this.installed = true;
+            this.canPrompt = false;
+        });
+    },
+
+    async install() {
+        if (!deferredInstallPrompt) {
+            return;
+        }
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        this.canPrompt = false;
+        this.installed = outcome === 'accepted';
+    },
+}));
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {
+            /* Ohne Service Worker läuft die Seite normal weiter */
+        });
+    });
+}
+
 window.Alpine = Alpine;
 Alpine.start();

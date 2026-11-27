@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="color-scheme" content="light dark">
+    @include('partials.pwa-head')
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'Anmelden') · Tageskram</title>
     {{-- Hell/Dunkel vor dem ersten Rendern setzen (gespeichert oder System) --}}
