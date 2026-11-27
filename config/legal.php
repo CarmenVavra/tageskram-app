@@ -4,24 +4,21 @@ declare(strict_types=1);
 
 /*
 |--------------------------------------------------------------------------
-| Rechtliche Angaben (Impressum / Datenschutzerklärung)
+| Rechtliche Angaben (Impressum / Datenschutzerklärung) – Privatperson
 |--------------------------------------------------------------------------
 |
 | Platzhalter, die vor dem Go-Live über die .env-Datei befüllt werden müssen
-| (Offenlegung gem. § 5 ECG, § 25 MedienG, § 14 UGB, Art. 13 DSGVO).
+| (Offenlegung gem. § 5 ECG, § 25 MedienG, Art. 13 DSGVO).
+| Für eine private Website genügen Name und Wohnort, eine Straße ist nicht nötig.
 |
 */
 
 return [
-    'company' => env('LEGAL_COMPANY', 'LEGAL_COMPANY'),
-    'owner' => env('LEGAL_OWNER', 'LEGAL_OWNER'),
-    'street' => env('LEGAL_STREET', 'LEGAL_STREET'),
-    'zip' => env('LEGAL_ZIP', 'LEGAL_ZIP'),
-    'city' => env('LEGAL_CITY', 'LEGAL_CITY'),
-    'country' => env('LEGAL_COUNTRY', 'Österreich'),
-    'email' => env('LEGAL_EMAIL', 'LEGAL_EMAIL'),
-    'phone' => env('LEGAL_PHONE'),
-    'vat_id' => env('LEGAL_VAT_ID'),
-    'register' => env('LEGAL_REGISTER'),
-    'hoster' => env('LEGAL_HOSTER', 'LEGAL_HOSTER'),
+    'name' => env('LEGAL_NAME') ?: 'LEGAL_NAME',
+    'zip_city' => env('LEGAL_ZIP_CITY') ?: 'LEGAL_ZIP_CITY',
+    'country' => env('LEGAL_COUNTRY') ?: 'Österreich',
+    'email' => env('LEGAL_EMAIL') ?: 'LEGAL_EMAIL',
+    'phone' => env('LEGAL_PHONE') ?: null,
+    'supervisory_authority' => env('LEGAL_SUPERVISORY_AUTHORITY') ?: 'Österreichische Datenschutzbehörde, www.dsb.gv.at',
+    'hosting_provider' => env('LEGAL_HOSTING_PROVIDER') ?: 'netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, Deutschland',
 ];

@@ -9,8 +9,8 @@
         <section>
             <h2 class="font-display text-xl font-bold">1. Verantwortlicher</h2>
             <address class="mt-2 not-italic">
-                {{ $legal['company'] }}<br>
-                {{ $legal['street'] }}, {{ $legal['zip'] }} {{ $legal['city'] }}, {{ $legal['country'] }}<br>
+                {{ $legal['name'] }}<br>
+                {{ $legal['zip_city'] }}, {{ $legal['country'] }}<br>
                 E-Mail: <a href="mailto:{{ $legal['email'] }}" class="text-pri-txt underline">{{ $legal['email'] }}</a>
             </address>
         </section>
@@ -22,7 +22,7 @@
 
         <section>
             <h2 class="font-display text-xl font-bold">3. Server-Logfiles und Hosting</h2>
-            <p class="mt-2">Beim Aufruf der Anwendung verarbeitet unser Hosting-Anbieter ({{ $legal['hoster'] }}) technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs sowie Browser-Informationen, um den sicheren Betrieb zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Mit dem Anbieter besteht ein Auftragsverarbeitungsvertrag.</p>
+            <p class="mt-2">Beim Aufruf der Anwendung verarbeitet unser Hosting-Anbieter ({{ $legal['hosting_provider'] }}) technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs sowie Browser-Informationen, um den sicheren Betrieb zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Mit dem Anbieter besteht ein Auftragsverarbeitungsvertrag.</p>
         </section>
 
         <section>
@@ -37,7 +37,7 @@
 
         <section>
             <h2 class="font-display text-xl font-bold">6. Ihre Rechte</h2>
-            <p class="mt-2">Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Beschwerden können Sie an die Österreichische Datenschutzbehörde (www.dsb.gv.at) richten.</p>
+            <p class="mt-2">Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Beschwerden können Sie an die zuständige Aufsichtsbehörde richten: {{ $legal['supervisory_authority'] }}.</p>
         </section>
     </article>
 @endsection

@@ -3,18 +3,14 @@
 @section('title', 'Impressum')
 
 @section('content')
-    <x-page-header title="Impressum" subtitle="Offenlegung gemäß § 5 ECG, § 14 UGB und § 25 MedienG" />
+    <x-page-header title="Impressum" subtitle="Offenlegung gemäß § 5 ECG und § 25 MedienG" />
 
     <article class="tk-card flex flex-col gap-5 p-6 text-base leading-relaxed text-ink">
         <section>
-            <h2 class="font-display text-xl font-bold">Medieninhaber und Betreiber</h2>
+            <h2 class="font-display text-xl font-bold">Medieninhaberin und Betreiberin</h2>
             <address class="mt-2 not-italic">
-                {{ $legal['company'] }}<br>
-                @if ($legal['owner'] && $legal['owner'] !== $legal['company'])
-                    Inhaber: {{ $legal['owner'] }}<br>
-                @endif
-                {{ $legal['street'] }}<br>
-                {{ $legal['zip'] }} {{ $legal['city'] }}<br>
+                {{ $legal['name'] }}<br>
+                {{ $legal['zip_city'] }}<br>
                 {{ $legal['country'] }}
             </address>
         </section>
@@ -29,19 +25,9 @@
             </p>
         </section>
 
-        @if ($legal['vat_id'] || $legal['register'])
-            <section>
-                <h2 class="font-display text-xl font-bold">Unternehmensangaben</h2>
-                <p class="mt-2">
-                    @if ($legal['vat_id']) UID-Nummer: {{ $legal['vat_id'] }}<br>@endif
-                    @if ($legal['register']) Firmenbuch: {{ $legal['register'] }}@endif
-                </p>
-            </section>
-        @endif
-
         <section>
             <h2 class="font-display text-xl font-bold">Blattlinie</h2>
-            <p class="mt-2">Private Web-Anwendung zur Organisation von Todos, Einkäufen sowie Einnahmen und Ausgaben.</p>
+            <p class="mt-2">Private, nicht kommerzielle Web-Anwendung zur Organisation von Todos, Einkäufen sowie Einnahmen und Ausgaben.</p>
         </section>
 
         <section>
