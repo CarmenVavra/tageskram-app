@@ -60,24 +60,58 @@
     </section>
 
     <div class="grid gap-4 wide:grid-cols-2 wide:gap-6">
-        {{-- Heute fällig --}}
-        <section class="tk-card p-5 desk:p-6" aria-labelledby="due-heading">
+        {{-- Fällige Todos: Heute / Diese Woche / Dieses Monat --}}
+        @php
+            $duePanels = [
+                'today' => ['tab' => 'Heute', 'title' => 'Heute fällig', 'todos' => $dueTodos,
+                    'empty' => 'Für heute ist nichts mehr offen. Gönn dir eine Pause.'],
+                'week' => ['tab' => 'Diese Woche', 'title' => 'Diese Woche', 'todos' => $weekTodos,
+                    'empty' => 'Für den Rest der Woche ist nichts geplant.'],
+                'month' => ['tab' => 'Dieses Monat', 'title' => 'Dieses Monat', 'todos' => $monthTodos,
+                    'empty' => 'Für den Rest des Monats ist nichts geplant.'],
+            ];
+        @endphp
+        <section class="tk-card p-5 desk:p-6" x-data="{ due: 'today' }" aria-labelledby="due-heading">
             <div class="mb-3 flex items-center justify-between gap-3">
                 <h2 id="due-heading" class="flex items-center gap-2 font-display text-xl font-bold">
-                    Heute fällig
-                    <span class="rounded-full bg-pri-t px-2 py-0.5 font-sans text-[13px] font-bold text-pri-d">{{ $dueTodos->count() }}</span>
+                    @foreach ($duePanels as $key => $panel)
+                        <span x-show="due === '{{ $key }}'" @if ($key !== 'today') x-cloak @endif>{{ $panel['title'] }}</span>
+                    @endforeach
                 </h2>
                 <a href="{{ route('todos.index') }}" class="rounded-lg px-2 py-1 text-sm font-bold text-pri-txt hover:underline">Alle Todos</a>
             </div>
-            @if ($dueTodos->isEmpty())
-                <p class="py-4 text-base text-ink2">Für heute ist nichts mehr offen. Gönn dir eine Pause.</p>
-            @else
-                <ul class="-mx-2 flex flex-col" role="list">
-                    @foreach ($dueTodos->take(5) as $todo)
-                        <x-todo-row :todo="$todo" :actions="false" />
-                    @endforeach
-                </ul>
-            @endif
+
+            <div class="tk-seg mb-3" role="tablist" aria-label="Zeitraum">
+                @foreach ($duePanels as $key => $panel)
+                    <button type="button" role="tab" id="due-tab-{{ $key }}" aria-controls="due-panel-{{ $key }}"
+                            class="tk-seg-btn gap-1.5 px-2" :class="due === '{{ $key }}' && 'tk-seg-btn-active'"
+                            :aria-selected="(due === '{{ $key }}').toString()" aria-selected="{{ $key === 'today' ? 'true' : 'false' }}"
+                            @click="due = '{{ $key }}'">
+                        {{ $panel['tab'] }}
+                        <span class="rounded-full bg-pri-t px-1.5 text-xs font-bold text-pri-d">{{ $panel['todos']->count() }}</span>
+                    </button>
+                @endforeach
+            </div>
+
+            @foreach ($duePanels as $key => $panel)
+                <div id="due-panel-{{ $key }}" role="tabpanel" aria-labelledby="due-tab-{{ $key }}"
+                     x-show="due === '{{ $key }}'" @if ($key !== 'today') x-cloak @endif>
+                    @if ($panel['todos']->isEmpty())
+                        <p class="py-4 text-base text-ink2">{{ $panel['empty'] }}</p>
+                    @else
+                        <ul class="-mx-2 flex flex-col" role="list">
+                            @foreach ($panel['todos']->take(5) as $todo)
+                                <x-todo-row :todo="$todo" :actions="false" />
+                            @endforeach
+                        </ul>
+                        @if ($panel['todos']->count() > 5)
+                            <a href="{{ route('todos.index') }}" class="mt-2 inline-block px-2 text-sm font-bold text-pri-txt hover:underline">
+                                + {{ $panel['todos']->count() - 5 }} weitere
+                            </a>
+                        @endif
+                    @endif
+                </div>
+            @endforeach
         </section>
 
         {{-- Einkauf offen --}}

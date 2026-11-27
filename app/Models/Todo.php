@@ -212,6 +212,26 @@ class Todo extends Model
     }
 
     /**
+     * Geplante (zukünftige) offene Todos, deren Termin (Fälligkeit, sonst Start)
+     * spätestens am angegebenen Tag liegt – z. B. Ende der Woche oder des Monats.
+     *
+     * @param  Collection<int, Todo>  $upcoming  bereits sortierte Todos der Gruppe „Geplant“
+     * @return Collection<int, Todo>
+     */
+    public static function plannedUntil(Collection $upcoming, CarbonInterface $until): Collection
+    {
+        $last = $until->copy()->endOfDay();
+
+        return $upcoming
+            ->filter(function (Todo $todo) use ($last): bool {
+                $date = $todo->due_at ?? $todo->starts_at;
+
+                return $date !== null && $date->lte($last);
+            })
+            ->values();
+    }
+
+    /**
      * Daten für das Bearbeiten-Modal (Alpine).
      *
      * @return array<string, mixed>

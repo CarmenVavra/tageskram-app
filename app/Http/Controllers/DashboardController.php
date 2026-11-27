@@ -9,6 +9,7 @@ use App\Models\Store;
 use App\Models\Todo;
 use App\Services\FinanceService;
 use App\Support\GermanDate;
+use Carbon\CarbonInterface;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -20,6 +21,11 @@ class DashboardController extends Controller
         $dueTodos = collect($groups->get(Todo::GROUP_OVERDUE, []))
             ->concat($groups->get(Todo::GROUP_TODAY, []))
             ->values();
+
+        // Ab morgen geplante Todos bis Sonntag bzw. bis Monatsende
+        $upcoming = collect($groups->get(Todo::GROUP_UPCOMING, []));
+        $weekTodos = Todo::plannedUntil($upcoming, $now->copy()->endOfWeek(CarbonInterface::SUNDAY));
+        $monthTodos = Todo::plannedUntil($upcoming, $now->copy()->endOfMonth());
 
         $openItems = ShoppingItem::query()->with('store')->open()->unbooked()->orderBy('id')->get();
         $stores = Store::ordered()->get();
@@ -39,7 +45,7 @@ class DashboardController extends Controller
         $openItemCount = $openItems->count();
 
         return view('dashboard', compact(
-            'dueTodos', 'shoppingRows', 'totals', 'incomeShare', 'dateLabel', 'greeting', 'monthName', 'openItemCount',
+            'dueTodos', 'weekTodos', 'monthTodos', 'shoppingRows', 'totals', 'incomeShare', 'dateLabel', 'greeting', 'monthName', 'openItemCount',
         ));
     }
 }
