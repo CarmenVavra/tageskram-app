@@ -105,22 +105,45 @@ Alpine.data('tageskram', (config = {}) => ({
         }
     },
 
-    setDue(offset) {
-        if (offset === null) {
-            this.form.due_date = '';
-            this.form.due_time = '';
-            return;
-        }
+    /**
+     * Fälligkeitsdatum für einen Schnellchip.
+     * Woche = Montag bis Sonntag (AT); „diese/nächste Woche“ = Sonntag der Woche,
+     * „dieses Monat“ = letzter Tag des Monats.
+     */
+    dueDateFor(preset) {
         const d = new Date();
-        d.setDate(d.getDate() + offset);
-        this.form.due_date = ymd(d);
+        const toSunday = (7 - d.getDay()) % 7;
+
+        switch (preset) {
+            case 'today':
+                break;
+            case 'tomorrow':
+                d.setDate(d.getDate() + 1);
+                break;
+            case 'thisWeek':
+                d.setDate(d.getDate() + toSunday);
+                break;
+            case 'nextWeek':
+                d.setDate(d.getDate() + toSunday + 7);
+                break;
+            case 'thisMonth':
+                return ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0));
+            default:
+                return '';
+        }
+
+        return ymd(d);
     },
 
-    dueIs(offset) {
-        if (offset === null) return !this.form.due_date;
-        const d = new Date();
-        d.setDate(d.getDate() + offset);
-        return this.form.due_date === ymd(d);
+    setDue(preset) {
+        this.form.due_date = this.dueDateFor(preset);
+        if (!this.form.due_date) {
+            this.form.due_time = '';
+        }
+    },
+
+    dueIs(preset) {
+        return (this.form.due_date || '') === this.dueDateFor(preset);
     },
 
     showToast(t) {

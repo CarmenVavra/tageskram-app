@@ -86,6 +86,27 @@ class TodoTest extends TestCase
         $this->assertSame(Todo::GROUP_UPCOMING, $todo->group);
     }
 
+    public function test_todo_modal_offers_due_date_presets(): void
+    {
+        $this->get(route('todos.index'))
+            ->assertOk()
+            ->assertSeeInOrder(['Heute', 'Morgen', 'Diese Woche', 'Nächste Woche', 'Dieses Monat', 'Kein Datum'])
+            ->assertSee("setDue('thisWeek')", false)
+            ->assertSee("setDue('nextWeek')", false)
+            ->assertSee("setDue('thisMonth')", false);
+    }
+
+    public function test_todo_due_end_of_month_is_grouped_as_upcoming(): void
+    {
+        // „Dieses Monat“ setzt das Fälligkeitsdatum auf den Monatsletzten
+        $this->post(route('todos.store'), ['title' => 'HDI schreiben', 'due_date' => '2026-11-30'])
+            ->assertSessionHasNoErrors();
+
+        $todo = Todo::sole();
+        $this->assertSame(Todo::GROUP_UPCOMING, $todo->group);
+        $this->assertSame('Bis Mo., 30. Nov.', $todo->when_label);
+    }
+
     public function test_title_is_required_with_german_message(): void
     {
         $this->from(route('todos.index'))

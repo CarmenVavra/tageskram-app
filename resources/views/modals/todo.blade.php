@@ -34,10 +34,18 @@
                     <input name="due_time" type="time" x-model="form.due_time" aria-label="Fälligkeitszeit" :disabled="!form.due_date"
                            @class(['tk-field disabled:opacity-50', 'tk-field-error' => $errors->has('due_time')])>
                 </div>
-                <div class="mt-2.5 flex flex-wrap gap-2">
-                    <button type="button" class="tk-chip" :class="dueIs(0) && 'tk-chip-active'" @click="setDue(0)">Heute</button>
-                    <button type="button" class="tk-chip" :class="dueIs(1) && 'tk-chip-active'" @click="setDue(1)">Morgen</button>
-                    <button type="button" class="tk-chip" :class="dueIs(null) && 'tk-chip-active'" @click="setDue(null)">Kein Datum</button>
+                <div class="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Fälligkeit schnell wählen">
+                    @foreach ([
+                        'today' => 'Heute',
+                        'tomorrow' => 'Morgen',
+                        'thisWeek' => 'Diese Woche',
+                        'nextWeek' => 'Nächste Woche',
+                        'thisMonth' => 'Dieses Monat',
+                        'none' => 'Kein Datum',
+                    ] as $preset => $label)
+                        <button type="button" class="tk-chip" :class="dueIs('{{ $preset }}') && 'tk-chip-active'"
+                                :aria-pressed="dueIs('{{ $preset }}').toString()" @click="setDue('{{ $preset }}')">{{ $label }}</button>
+                    @endforeach
                 </div>
                 <x-field-error name="due_date" />
                 <x-field-error name="due_time" />
