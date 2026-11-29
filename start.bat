@@ -1,5 +1,5 @@
 @echo off
-REM Startet Tageskram: Laravel-Server (Port 8555) und Vite-Dev-Server (Port 5173)
+REM Startet Tageskram: Laravel-Server (Port 8555) und Vite-Dev-Server (Port 6750)
 cd /d "%~dp0"
 
 if not exist vendor (
